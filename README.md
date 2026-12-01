@@ -1,8 +1,10 @@
+**Idiomas:** [Português](README.pt.md)
+
 # Dynamous Remote Coding Agent
 
 Control AI coding assistants (Claude Code, Codex) remotely from Telegram, GitHub, and more. Built for developers who want to code from anywhere with persistent sessions and flexible workflows/systems.
 
-**Quick Start:** [Core Configuration](#1-core-configuration-required) â€¢ [AI Assistant Setup](#2-ai-assistant-setup-choose-at-least-one) â€¢ [Platform Setup](#3-platform-adapter-setup-choose-at-least-one) â€¢ [Start the App](#4-start-the-application) â€¢ [Usage Guide](#usage)
+**Quick Start:** [Core Configuration](#1-core-configuration-required) • [AI Assistant Setup](#2-ai-assistant-setup-choose-at-least-one) • [Platform Setup](#3-platform-adapter-setup-choose-at-least-one) • [Start the App](#4-start-the-application) • [Usage Guide](#usage)
 
 ## Features
 
@@ -27,7 +29,7 @@ Control AI coding assistants (Claude Code, Codex) remotely from Telegram, GitHub
 
 ---
 
-**ðŸŒ Production Deployment:** This guide covers local development setup. To deploy remotely for 24/7 operation on a cloud VPS (DigitalOcean, AWS, Linode, etc.), see the **[Cloud Deployment Guide](docs/cloud-deployment.md)**.
+**🌐 Production Deployment:** This guide covers local development setup. To deploy remotely for 24/7 operation on a cloud VPS (DigitalOcean, AWS, Linode, etc.), see the **[Cloud Deployment Guide](docs/cloud-deployment.md)**.
 
 ---
 
@@ -59,7 +61,7 @@ cp .env.example .env
 **GitHub Personal Access Token Setup:**
 
 1. Visit [GitHub Settings > Personal Access Tokens](https://github.com/settings/tokens)
-2. Click "Generate new token (classic)" â†’ Select scope: **`repo`**
+2. Click "Generate new token (classic)" → Select scope: **`repo`**
 3. Copy token (starts with `ghp_...`) and set both variables:
 
 ```env
@@ -113,7 +115,7 @@ Database will be created automatically when you start with `docker compose --pro
 You must configure **at least one** AI assistant. Both can be configured if desired.
 
 <details>
-<summary><b>ðŸ¤– Claude Code</b></summary>
+<summary><b>🤖 Claude Code</b></summary>
 
 **Recommended for Claude Pro/Max subscribers.**
 
@@ -153,7 +155,7 @@ DEFAULT_AI_ASSISTANT=claude
 </details>
 
 <details>
-<summary><b>ðŸ¤– Codex</b></summary>
+<summary><b>🤖 Codex</b></summary>
 
 **Authenticate with Codex CLI:**
 
@@ -207,7 +209,7 @@ DEFAULT_AI_ASSISTANT=codex
 You must configure **at least one** platform to interact with your AI assistant.
 
 <details>
-<summary><b>ðŸ’¬ Telegram</b></summary>
+<summary><b>💬 Telegram</b></summary>
 
 **Create Telegram Bot:**
 
@@ -232,7 +234,7 @@ TELEGRAM_STREAMING_MODE=stream  # stream (default) | batch
 </details>
 
 <details>
-<summary><b>ðŸ™ GitHub Webhooks</b></summary>
+<summary><b>🐙 GitHub Webhooks</b></summary>
 
 **Requirements:**
 - GitHub repository with issues enabled
@@ -267,7 +269,7 @@ Save this secret - you'll need it for steps 3 and 4.
 ngrok http 3000
 
 # Copy the HTTPS URL (e.g., https://abc123.ngrok-free.app)
-# âš ï¸ Free tier URLs change on restart
+# ⚠️ Free tier URLs change on restart
 ```
 
 Keep this terminal open while testing.
@@ -305,7 +307,7 @@ Go to your repository settings:
 | **Content type** | `application/json` |
 | **Secret** | Paste the secret from Step 1 |
 | **SSL verification** | Enable SSL verification (recommended) |
-| **Events** | Select "Let me select individual events":<br>âœ“ Issues<br>âœ“ Issue comments<br>âœ“ Pull requests |
+| **Events** | Select "Let me select individual events":<br>✓ Issues<br>✓ Issue comments<br>✓ Pull requests |
 
 Click "Add webhook" and verify it shows a green checkmark after delivery.
 
@@ -417,80 +419,80 @@ Once your platform adapter is running, you can use these commands:
 
 ### Example Workflow (Telegram)
 
-**ðŸš€ Initial Setup**
+**🚀 Initial Setup**
 ```
 You: /clone https://github.com/anthropics/anthropic-sdk-typescript
 
-Bot: âœ… Repository cloned successfully!
+Bot: ✅ Repository cloned successfully!
 
-     ðŸ“ Codebase: anthropic-sdk-typescript
-     ðŸ“‚ Path: /workspace/anthropic-sdk-typescript
+     📁 Codebase: anthropic-sdk-typescript
+     📂 Path: /workspace/anthropic-sdk-typescript
 
-     ðŸ” Detected .claude/commands/ folder
+     🔍 Detected .claude/commands/ folder
 
 You: /load-commands .claude/commands
 
-Bot: âœ… Loaded 5 commands:
-     â€¢ prime - Research codebase
-     â€¢ plan - Create implementation plan
-     â€¢ execute - Implement feature
-     â€¢ validate - Run validation
-     â€¢ commit - Create git commit
+Bot: ✅ Loaded 5 commands:
+     • prime - Research codebase
+     • plan - Create implementation plan
+     • execute - Implement feature
+     • validate - Run validation
+     • commit - Create git commit
 ```
 
-**ðŸ’¬ Asking Questions**
+**💬 Asking Questions**
 ```
 You: What files are in this repo?
 
-Bot: ðŸ“‹ Let me analyze the repository structure for you...
+Bot: 📋 Let me analyze the repository structure for you...
 
      [Claude streams detailed analysis]
 ```
 
-**ðŸ”§ Working with Commands**
+**🔧 Working with Commands**
 ```
 You: /command-invoke prime
 
-Bot: ðŸ” Starting codebase research...
+Bot: 🔍 Starting codebase research...
 
      [Claude analyzes codebase structure, dependencies, patterns]
 
 You: /command-invoke plan "Add retry logic to API calls"
 
-Bot: ðŸ“ Creating implementation plan...
+Bot: 📝 Creating implementation plan...
 
      [Claude creates detailed plan with steps]
 ```
 
-**â„¹ï¸ Checking Status**
+**ℹ️ Checking Status**
 ```
 You: /status
 
-Bot: ðŸ“Š Conversation Status
+Bot: 📊 Conversation Status
 
-     ðŸ¤– Platform: telegram
-     ðŸ§  AI Assistant: claude
+     🤖 Platform: telegram
+     🧠 AI Assistant: claude
 
-     ðŸ“¦ Codebase: anthropic-sdk-typescript
-     ðŸ”— Repository: https://github.com/anthropics/anthropic-sdk-typescript
-     ðŸ“‚ Working Directory: /workspace/anthropic-sdk-typescript
+     📦 Codebase: anthropic-sdk-typescript
+     🔗 Repository: https://github.com/anthropics/anthropic-sdk-typescript
+     📂 Working Directory: /workspace/anthropic-sdk-typescript
 
-     ðŸ”„ Active Session: a1b2c3d4...
+     🔄 Active Session: a1b2c3d4...
 
-     ðŸ“‹ Registered Commands:
-       â€¢ prime - Research codebase
-       â€¢ plan - Create implementation plan
-       â€¢ execute - Implement feature
-       â€¢ validate - Run validation
-       â€¢ commit - Create git commit
+     📋 Registered Commands:
+       • prime - Research codebase
+       • plan - Create implementation plan
+       • execute - Implement feature
+       • validate - Run validation
+       • commit - Create git commit
 ```
 
-**ðŸ”„ Reset Session**
+**🔄 Reset Session**
 ```
 You: /reset
 
-Bot: âœ… Session cleared. Starting fresh on next message.
-     ðŸ“¦ Codebase configuration preserved.
+Bot: ✅ Session cleared. Starting fresh on next message.
+     📦 Codebase configuration preserved.
 ```
 
 ### Example Workflow (GitHub)
@@ -679,31 +681,31 @@ Commands are version-controlled with your codebase, not stored in the database.
 ### System Overview
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚   Platform Adapters (Telegram, GitHub)     â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                   â”‚
-                   â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚            Orchestrator                     â”‚
-â”‚   (Message Routing & Context Management)    â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-               â”‚
-       â”Œâ”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”
-       â”‚                â”‚
-       â–¼                â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚  Command    â”‚  â”‚  AI Assistant    â”‚
-â”‚  Handler    â”‚  â”‚  Clients         â”‚
-â”‚  (Slash)    â”‚  â”‚  (Claude/Codex)  â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-       â”‚                  â”‚
-       â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚        PostgreSQL (3 Tables)                â”‚
-â”‚  â€¢ Codebases  â€¢ Conversations  â€¢ Sessions   â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌─────────────────────────────────────────────┐
+│   Platform Adapters (Telegram, GitHub)     │
+└──────────────────┬──────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────────────┐
+│            Orchestrator                     │
+│   (Message Routing & Context Management)    │
+└──────────────┬──────────────────────────────┘
+               │
+       ┌───────┴────────┐
+       │                │
+       ▼                ▼
+┌─────────────┐  ┌──────────────────┐
+│  Command    │  │  AI Assistant    │
+│  Handler    │  │  Clients         │
+│  (Slash)    │  │  (Claude/Codex)  │
+└─────────────┘  └────────┬─────────┘
+       │                  │
+       └────────┬─────────┘
+                ▼
+┌─────────────────────────────────────────────┐
+│        PostgreSQL (3 Tables)                │
+│  • Codebases  • Conversations  • Sessions   │
+└─────────────────────────────────────────────┘
 ```
 
 ### Key Design Patterns
@@ -907,7 +909,3 @@ lsof -i :3000
 # Windows:
 netstat -ano | findstr :3000
 ```
-
----
-
-Projeto  - ARCKHÉe
