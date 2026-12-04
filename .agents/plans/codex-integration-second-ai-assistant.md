@@ -76,8 +76,8 @@ Implement a factory pattern for dynamic AI assistant client instantiation, wire 
 - `src/handlers/command-handler.ts` (lines 66-88) - Why: /status command showing ai_assistant_type
 
 **Reference Implementation:**
-- `.agents/examples/codex-telegram-bot/dist/codex/client.js` (entire file) - Why: Codex SDK usage patterns (thread creation, resumption, options)
-- `.agents/examples/codex-telegram-bot/dist/codex/events.js` (entire file) - Why: Event processing patterns for Codex streaming
+- `https://linnoff88-dev.github.io/arckhe-ragentic-cs/` (entire file) - Why: Codex SDK usage patterns (thread creation, resumption, options)
+- `https://linnoff88-dev.github.io/arckhe-ragentic-cs/` (entire file) - Why: Event processing patterns for Codex streaming
 - `.agents/examples/codex-telegram-bot/dist/bot/handlers/message.js` (lines 74-134) - Why: Codex streaming event loop with critical turn.completed break
 
 ### New Files to Create
@@ -89,29 +89,29 @@ Implement a factory pattern for dynamic AI assistant client instantiation, wire 
 ### Relevant Documentation YOU SHOULD READ THESE BEFORE IMPLEMENTING!
 
 **Codex SDK:**
-- [Codex Example Implementation](.agents/examples/codex-telegram-bot/dist/codex/client.js)
+- [Codex Example Implementation](https://linnoff88-dev.github.io/arckhe-ragentic-cs/)
   - Specific sections: Thread creation (lines 25-29), Thread resumption (lines 38-47), getOrCreateThread pattern (lines 65-79)
   - Why: Shows exact Codex SDK API usage including synchronous operations and required options
 
-- [Codex Example Event Processing](.agents/examples/codex-telegram-bot/dist/codex/events.js)
+- [Codex Example Event Processing](https://linnoff88-dev.github.io/arckhe-ragentic-cs/)
   - Specific sections: processItemCompleted (lines 13-48), Event type checking (lines 84-95)
   - Why: Maps Codex event types to our MessageChunk format
 
-- [Codex Example Message Handler](.agents/examples/codex-telegram-bot/dist/bot/handlers/message.js#L74-L134)
+- [Codex Example Message Handler](https://linnoff88-dev.github.io/arckhe-ragentic-cs/)
   - Specific section: Event streaming loop with turn.completed break (line 132)
   - Why: **CRITICAL** - Shows required break statement to prevent 90-second timeout
 
 **Project Documentation:**
-- [PRD - Database Schema](.agents/PRD.md#L24-L109)
+- [PRD - Database Schema](https://linnoff88-dev.github.io/arckhe-ragentic-cs/)
   - Specific section: ai_assistant_type field definitions and conversation/session relationship
   - Why: Defines assistant type inheritance and session isolation rules
 
-- [PRD - /clone Command](.agents/PRD.md#L256-L277)
+- [PRD - /clone Command](https://linnoff88-dev.github.io/arckhe-ragentic-cs/)
   - Specific section: AI assistant inheritance from codebase default
   - Why: Shows expected behavior for auto-detection and assistant selection
 
 **Environment Setup:**
-- [Codex Example .env](.agents/examples/codex-telegram-bot/.env#L1-L30)
+- [Codex Example .env](https://linnoff88-dev.github.io/arckhe-ragentic-cs/)
   - Specific section: CODEX_ID_TOKEN, CODEX_ACCESS_TOKEN, CODEX_REFRESH_TOKEN, CODEX_ACCOUNT_ID
   - Why: Shows all required Codex environment variables and format
 
@@ -268,7 +268,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
   **1. Thread Creation (Synchronous!):**
   ```typescript
-  // From .agents/examples/codex-telegram-bot/dist/codex/client.js:25-29
+  // From https://linnoff88-dev.github.io/arckhe-ragentic-cs/:25-29
   const codex = new Codex();
   const thread = codex.startThread({
     workingDirectory: cwd,
@@ -278,7 +278,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
   **2. Thread Resumption (Must Pass Options!):**
   ```typescript
-  // From .agents/examples/codex-telegram-bot/dist/codex/client.js:42-45
+  // From https://linnoff88-dev.github.io/arckhe-ragentic-cs/:42-45
   const thread = codex.resumeThread(resumeSessionId, {
     workingDirectory: cwd,
     skipGitRepoCheck: true
@@ -302,7 +302,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
   **4. Event Type Mapping:**
   ```typescript
-  // From .agents/examples/codex-telegram-bot/dist/codex/events.js:13-48
+  // From https://linnoff88-dev.github.io/arckhe-ragentic-cs/:13-48
   if (event.type === 'item.completed') {
     switch (event.item.type) {
       case 'agent_message':
