@@ -1,4 +1,4 @@
-[![arckhe-ragentic-cs — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ragentic-cs/)
+[![arckhe-ragentic-cs — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ragentic-cs/guia/)
 
 # Dynamous Remote Coding Agent
 
